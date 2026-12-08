@@ -18,12 +18,11 @@ public class SuggestionRendering {
 	 * Renders the suggestions in the chat box
 	 *
 	 * @param graphics    The GuiGraphicsExtractor instance used for rendering
-	 * @param mouseX      The x position of the mouse
-	 * @param mouseY      The y position of the mouse
-	 * @param partialTick The partial tick time
 	 * @param editBox     The edit box where the suggestions are rendered
 	 */
-	public static void extractSuggestions(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick, EditBox editBox) {
+	public static void extractSuggestions(GuiGraphicsExtractor graphics, EditBox editBox) {
+		final int mouseX = graphics.mouseX();
+		final int mouseY = graphics.mouseY();
 		final Font font = Minecraft.getInstance().font;
 		if (!SuggestionUtil.keptSuggestions.isEmpty()) {
 			for (SuggestionInfo info : SuggestionUtil.keptSuggestions) {

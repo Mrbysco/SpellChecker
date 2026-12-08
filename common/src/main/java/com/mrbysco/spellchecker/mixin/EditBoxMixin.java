@@ -43,9 +43,9 @@ public class EditBoxMixin {
 		SuggestionUtil.onKeyPressed(event, editBox);
 	}
 
-	@Inject(at = @At("TAIL"), method = "extractWidgetRenderState(Lnet/minecraft/client/gui/GuiGraphicsExtractor;IIF)V")
-	public void spellchecker$extractWidgetRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a, CallbackInfo info) {
+	@Inject(at = @At("TAIL"), method = "extractWidgetRenderState(Lnet/minecraft/client/gui/GuiGraphicsExtractor;)V")
+	public void spellchecker$extractWidgetRenderState(GuiGraphicsExtractor graphics, CallbackInfo info) {
 		EditBox editBox = (EditBox) (Object) this;
-		SuggestionRendering.extractSuggestions(graphics, mouseX, mouseY, a, editBox);
+		SuggestionRendering.extractSuggestions(graphics, editBox);
 	}
 }
