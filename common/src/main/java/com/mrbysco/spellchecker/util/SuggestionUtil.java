@@ -16,7 +16,6 @@ import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.CommandBlockEditScreen;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
-import org.lwjgl.glfw.GLFW;
 
 import java.io.File;
 import java.util.ArrayList;
@@ -42,11 +41,13 @@ public class SuggestionUtil {
 	 * @param box   The edit box where the key was pressed
 	 */
 	public static void onKeyPressed(KeyEvent event, EditBox box) {
-		if (isKeyDown(GLFW.GLFW_KEY_SPACE) || isKeyDown(GLFW.GLFW_KEY_BACKSPACE) || isKeyDown(GLFW.GLFW_KEY_UP) || isKeyDown(GLFW.GLFW_KEY_DOWN) || isKeyDown(GLFW.GLFW_KEY_LEFT) || isKeyDown(GLFW.GLFW_KEY_RIGHT)) {
+		if (isKeyDown(InputConstants.KEY_SPACE) || isKeyDown(InputConstants.KEY_BACKSPACE) ||
+				isKeyDown(InputConstants.KEY_UP) || isKeyDown(InputConstants.KEY_DOWN) ||
+				isKeyDown(InputConstants.KEY_LEFT) || isKeyDown(InputConstants.KEY_RIGHT)) {
 			refreshSuggestions(box);
 		}
 
-		if (isKeyDown(GLFW.GLFW_KEY_LEFT_SHIFT) && isKeyDown(GLFW.GLFW_KEY_BACKSPACE)) {
+		if (isKeyDown(InputConstants.KEY_LSHIFT) && isKeyDown(InputConstants.KEY_BACKSPACE)) {
 			keptSuggestions.clear();
 		}
 	}
@@ -143,7 +144,7 @@ public class SuggestionUtil {
 	 * @return True if the key is pressed down, false otherwise
 	 */
 	private static boolean isKeyDown(int keyCode) {
-		return InputConstants.isKeyDown(Minecraft.getInstance().getWindow(), keyCode);
+		return InputConstants.isKeyDown(keyCode);
 	}
 
 	/**
@@ -153,7 +154,7 @@ public class SuggestionUtil {
 	 * @param word The word to add
 	 */
 	public static void addToDictionary(EditBox box, String word) {
-		if (isKeyDown(GLFW.GLFW_KEY_LEFT_CONTROL)) {
+		if (isKeyDown(InputConstants.KEY_LCONTROL)) {
 			try {
 				if (DictionaryUtil.personalDictionary == null) {
 					DictionaryUtil.personalDictionary = new File(DictionaryUtil.personalFolder, "/dictionary.txt");
@@ -176,7 +177,7 @@ public class SuggestionUtil {
 	 * @param suggestions The suggestions for the word
 	 */
 	public static void keepSuggestion(EditBox box, int x, int y, String word, ArrayList<String> suggestions) {
-		if (isKeyDown(GLFW.GLFW_KEY_LEFT_SHIFT)) {
+		if (isKeyDown(InputConstants.KEY_LSHIFT)) {
 			if (keptSuggestions != null) {
 				SuggestionInfo sInfo = new SuggestionInfo(x, y, suggestions, word);
 				if (!keptSuggestions.contains(sInfo)) {
